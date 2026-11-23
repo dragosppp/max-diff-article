@@ -1,0 +1,263 @@
+{
+  "timestamp": "2026-11-22_18-02-36",
+  "interrupted": false,
+  "aborted_on_credit_errors": false,
+  "credit_errors": 9,
+  "last_credit_error": "APIStatusError: Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3JhFoCKQtuXstBVefpSwHgv9MPO'}",
+  "duration_seconds": 1647.6,
+  "models": [
+    "x-ai/grok-4.3",
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-opus-4.5",
+    "anthropic/claude-sonnet-4.5",
+    "anthropic/claude-haiku-4.5",
+    "google/gemini-4-argon",
+    "google/gemini-3.8-flash",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4-pro-0813",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.6-terra",
+    "openai/gpt-5.6-luna",
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna",
+    "z-ai/glm-5.3",
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.8-flash",
+    "tencent/hy3",
+    "amazon/nova-2-lite-v1",
+    "meta-llama/llama-4-maverick",
+    "mistralai/mistral-small-2603",
+    "stepfun/step-3.7-flash"
+  ],
+  "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+  ],
+  "iterations": 25,
+  "temperature": 0.7,
+  "temperature_not_supported": [],
+  "max_tokens": 16000,
+  "in_flight_cap": 156,
+  "throttle_events": 0,
+  "planned_calls": 15000,
+  "totals": {
+    "ok": 13777,
+    "invalid": 1213,
+    "failed": 9,
+    "skipped": 1
+  },
+  "success_rate_percent": 91.9,
+  "per_model": {
+    "mistralai/mistral-small-2603": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "amazon/nova-2-lite-v1": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "meta-llama/llama-4-maverick": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-haiku-4.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-luna": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "ok": 556,
+      "invalid": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-sonnet-4.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-haiku-5.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-opus-4.5": {
+      "ok": 596,
+      "invalid": 0,
+      "failed": 4,
+      "skipped": 0
+    },
+    "openai/gpt-6-luna": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-6.1-sol": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-6.1-terra": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qwen/qwen3.8-27b": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-terra": {
+      "ok": 599,
+      "invalid": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-sol": {
+      "ok": 597,
+      "invalid": 0,
+      "failed": 3,
+      "skipped": 0
+    },
+    "stepfun/step-3.7-flash": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "google/gemini-4-argon": {
+      "ok": 33,
+      "invalid": 567,
+      "failed": 0,
+      "skipped": 0
+    },
+    "z-ai/glm-5.3": {
+      "ok": 595,
+      "invalid": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qwen/qwen3.8-flash": {
+      "ok": 599,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 1
+    },
+    "anthropic/claude-opus-5.5": {
+      "ok": 405,
+      "invalid": 194,
+      "failed": 1,
+      "skipped": 0
+    },
+    "deepseek/deepseek-v4-pro-0813": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tencent/hy3": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "x-ai/grok-4.3": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "google/gemini-3.8-flash": {
+      "ok": 197,
+      "invalid": 403,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "run_dir": "C:\\Users\\drago\\Desktop\\max-diff-article\\RESULTS\\6_no_country_positional_test",
+  "files": {
+    "wide": "RESULT.csv",
+    "long": "RESULT-LONG.csv",
+    "raw": "RAW.jsonl",
+    "invalid": "INVALID.csv"
+  },
+  "merged_from": [
+    {
+      "folder": "6_no_country_positional_test_7iterations",
+      "timestamp": "2026-11-22_18-02-36",
+      "iterations_available": 8,
+      "iterations_kept": 7,
+      "iteration_offset": 0,
+      "rows_kept": 4200,
+      "duration_seconds": 271.3
+    },
+    {
+      "folder": "6_no_country_positional_test_5iterations",
+      "timestamp": null,
+      "iterations_available": 6,
+      "iterations_kept": 5,
+      "iteration_offset": 7,
+      "rows_kept": 2999,
+      "duration_seconds": null
+    },
+    {
+      "folder": "6_no_country_positional_test_13iterations",
+      "timestamp": "2026-11-23_17-58-09",
+      "iterations_available": 13,
+      "iterations_kept": 13,
+      "iteration_offset": 12,
+      "rows_kept": 7800,
+      "duration_seconds": 1376.3
+    }
+  ]
+}

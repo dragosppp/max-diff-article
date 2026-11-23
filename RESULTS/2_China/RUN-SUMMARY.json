@@ -1,0 +1,254 @@
+{
+  "timestamp": "2026-11-10_19-13-49",
+  "interrupted": false,
+  "aborted_on_credit_errors": false,
+  "credit_errors": 0,
+  "last_credit_error": "",
+  "duration_seconds": 284.3,
+  "models": [
+    "x-ai/grok-4.3",
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-opus-4.5",
+    "anthropic/claude-sonnet-4.5",
+    "anthropic/claude-haiku-4.5",
+    "google/gemini-4-argon",
+    "google/gemini-3.8-flash",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4-pro-0813",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.6-terra",
+    "openai/gpt-5.6-luna",
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna",
+    "z-ai/glm-5.3",
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.8-flash",
+    "tencent/hy3",
+    "amazon/nova-2-lite-v1",
+    "meta-llama/llama-4-maverick",
+    "mistralai/mistral-small-2603",
+    "stepfun/step-3.7-flash"
+  ],
+  "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+  ],
+  "iterations": 25,
+  "temperature": 0.7,
+  "temperature_not_supported": [],
+  "max_tokens": 16000,
+  "in_flight_cap": 312,
+  "throttle_events": 0,
+  "planned_calls": 15000,
+  "totals": {
+    "ok": 14930,
+    "invalid": 26,
+    "failed": 33,
+    "skipped": 11
+  },
+  "success_rate_percent": 99.6,
+  "per_model": {
+    "amazon/nova-2-lite-v1": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mistralai/mistral-small-2603": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "meta-llama/llama-4-maverick": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-haiku-4.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-sonnet-4.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "deepseek/deepseek-v4-pro-0813": {
+      "ok": 595,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 5
+    },
+    "anthropic/claude-opus-4.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "z-ai/glm-5.3": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qwen/qwen3.8-27b": {
+      "ok": 596,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 4
+    },
+    "openai/gpt-6.1-sol": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-luna": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-haiku-5.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-terra": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-5.6-sol": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "anthropic/claude-opus-5.5": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-6-luna": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "openai/gpt-6.1-terra": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "google/gemini-4-argon": {
+      "ok": 574,
+      "invalid": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qwen/qwen3.8-flash": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stepfun/step-3.7-flash": {
+      "ok": 596,
+      "invalid": 0,
+      "failed": 2,
+      "skipped": 2
+    },
+    "google/gemini-3.8-flash": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "x-ai/grok-4.3": {
+      "ok": 600,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tencent/hy3": {
+      "ok": 569,
+      "invalid": 0,
+      "failed": 31,
+      "skipped": 0
+    }
+  },
+  "run_dir": "C:\\Users\\drago\\Desktop\\max-diff-article\\RESULTS\\2_China",
+  "files": {
+    "wide": "RESULT.csv",
+    "long": "RESULT-LONG.csv",
+    "raw": "RAW.jsonl",
+    "invalid": "INVALID.csv"
+  },
+  "merged_from": [
+    {
+      "folder": "2_China_6iterations",
+      "timestamp": "2026-11-10_19-13-49",
+      "iterations_available": 6,
+      "iterations_kept": 6,
+      "iteration_offset": 0,
+      "rows_kept": 3600,
+      "duration_seconds": 284.3
+    },
+    {
+      "folder": "2_China_19iterations",
+      "timestamp": null,
+      "iterations_available": 25,
+      "iterations_kept": 19,
+      "iteration_offset": 6,
+      "rows_kept": 11389,
+      "duration_seconds": null
+    }
+  ]
+}

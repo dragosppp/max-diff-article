@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Cost Calculator</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f4f4f1;
+    --surface-1: #fcfcfb;
+    --surface-2: #eceae4;
+    --border:    #d8d6ce;
+    --border-strong: #b9b7ad;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #76756e;
+    --accent:     #2a78d6;
+    --accent-soft: #dce9f8;
+    --bar:        #2a78d6;
+    --bar-track:  #e4e2da;
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --critical: #d03b3b;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-0: #121211;
+      --surface-1: #1a1a19;
+      --surface-2: #242423;
+      --border:    #343432;
+      --border-strong: #4e4e4b;
+      --text-primary:   #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #93928a;
+      --accent:     #3987e5;
+      --accent-soft: #1e3450;
+      --bar:        #3987e5;
+      --bar-track:  #2c2c2a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0: #121211;
+    --surface-1: #1a1a19;
+    --surface-2: #242423;
+    --border:    #343432;
+    --border-strong: #4e4e4b;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #93928a;
+    --accent:     #3987e5;
+    --accent-soft: #1e3450;
+    --bar:        #3987e5;
+    --bar-track:  #2c2c2a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface-0);
+    color: var(--text-primary);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-bottom: 7rem;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 1.5rem 16px; }
+
+  header h1 { font-size: 1.4rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  header p.sub { margin: 0 0 1rem; color: var(--text-secondary); font-size: .92rem; }
+
+  .panel {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ---- data source ---- */
+  #source { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; font-size: .88rem; }
+  #sourceText { color: var(--text-secondary); }
+  #dropzone {
+    display: none; margin-top: .75rem; padding: 1.5rem 1rem; text-align: center;
+    border: 2px dashed var(--border-strong); border-radius: 10px; background: var(--surface-2);
+  }
+  #dropzone.show { display: block; }
+  #dropzone.hot { border-color: var(--accent); background: var(--accent-soft); }
+  #dropzone p { margin: 0 0 .6rem; color: var(--text-secondary); font-size: .9rem; }
+  #dropzone code { font-family: var(--mono); font-size: .85em; background: var(--surface-1);
+                   padding: .1rem .35rem; border-radius: 4px; border: 1px solid var(--border); }
+
+  /* ---- controls ---- */
+  .controls { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: .3rem; }
+  .field label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+  input[type="number"], input[type="search"] {
+    font: inherit; padding: .4rem .55rem; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-primary);
+  }
+  input[type="number"] { width: 7.5rem; font-variant-numeric: tabular-nums; }
+  input[type="search"] { width: 13rem; }
+  button {
+    font: inherit; font-size: .88rem; padding: .4rem .7rem; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-primary);
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip {
+    font-size: .8rem; padding: .25rem .6rem; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface-1);
+    color: var(--text-secondary); cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---- table ---- */
+  .tablewrap { overflow-x: auto; background: var(--surface-1);
+               border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--surface-2); color: var(--text-secondary);
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600;
+    text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--border);
+    white-space: nowrap; cursor: pointer; user-select: none;
+  }
+  thead th.nosort { cursor: default; }
+  thead th .arrow { color: var(--accent); }
+  tbody td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tbody tr.off { opacity: .45; }
+  tbody tr.on { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .85em; }
+  .model { font-weight: 600; white-space: nowrap; }
+  .lab { color: var(--text-secondary); white-space: nowrap; }
+  .dash { color: var(--text-muted); }
+  input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); cursor: pointer; }
+
+  .costcell { min-width: 9.5rem; }
+  .bartrack { height: 6px; background: var(--bar-track); border-radius: 3px; margin-top: .25rem; overflow: hidden; }
+  .barfill  { height: 6px; background: var(--bar); border-radius: 0 3px 3px 0; }
+
+  .badge {
+    display: inline-block; font-size: .7rem; font-weight: 600; padding: .1rem .4rem;
+    border-radius: 5px; margin-left: .35rem; white-space: nowrap;
+    border: 1px solid currentColor;
+  }
+  .badge.warn { color: #8a6000; }
+  .badge.crit { color: var(--critical); }
+  .badge.info { color: var(--text-secondary); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.warn { color: var(--warning); } }
+  :root[data-theme="dark"] .badge.warn { color: var(--warning); }
+
+  .expand { background: none; border: none; color: var(--text-muted); font-family: var(--mono);
+            cursor: pointer; padding: .1rem .3rem; }
+  .expand:hover { color: var(--accent); }
+  tr.detail > td { background: var(--surface-2); padding: .8rem 1rem 1rem 2.6rem; }
+  dl.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem 1.4rem; margin: 0; }
+  dl.kv > div { min-width: 0; }
+  dl.kv dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+  dl.kv dd { margin: .1rem 0 0; font-family: var(--mono); font-size: .82rem; word-break: break-word; }
+  dl.kv dd.note { font-family: inherit; font-size: .85rem; color: var(--text-secondary); }
+
+  /* ---- totals ---- */
+  #totals {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--surface-1); border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+  }
+  #totals .inner { max-width: 1400px; margin: 0 auto; padding: .7rem 16px;
+                   display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; align-items: baseline; }
+  .stat { display: flex; flex-direction: column; }
+  .stat .k { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+  .stat .v { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1rem; }
+  .stat.hero { margin-left: auto; text-align: right; }
+  .stat.hero .v { font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.1; }
+  .stat.hero .range { font-size: .76rem; color: var(--text-secondary); font-weight: 400;
+                      font-variant-numeric: tabular-nums; }
+  #totalsWarn { font-size: .8rem; color: var(--critical); flex-basis: 100%; }
+
+  /* ---- raw csv ---- */
+  details.raw { margin-top: 1rem; }
+  details.raw summary { cursor: pointer; font-size: .88rem; color: var(--text-secondary); }
+  details.raw summary:hover { color: var(--accent); }
+  #rawTable { margin-top: .7rem; overflow: auto; max-height: 26rem;
+              border: 1px solid var(--border); border-radius: 8px; }
+  #rawTable table { font-size: .78rem; }
+  #rawTable td, #rawTable th { white-space: nowrap; }
+  footer.note { margin-top: 1.2rem; font-size: .82rem; color: var(--text-muted); }
+  footer.note code { font-family: var(--mono); }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) {
+    .stat.hero { margin-left: 0; text-align: left; }
+    .stat.hero .v { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Study Cost Calculator</h1>
+  <p class="sub">Pick the models, set the iterations, read the bill. Prices and measured token
+     counts come from <code>models_pricing.csv</code> &mdash; edit that file and reload.</p>
+</header>
+
+<div class="panel" id="sourcePanel">
+  <div id="source">
+    <strong>Data source</strong>
+    <span id="sourceText">loading&hellip;</span>
+    <span class="btnrow">
+      <button id="reload" type="button">Reload CSV</button>
+      <button id="pick" type="button">Choose CSV&hellip;</button>
+      <button id="theme" type="button">Theme</button>
+    </span>
+  </div>
+  <div id="dropzone">
+    <p>Drop <code>models_pricing.csv</code> here, or use <em>Choose CSV</em> above.</p>
+    <p>Opening this page straight from Explorer blocks it from reading the file by itself.
+       Running <code>python -m http.server</code> in the project folder and visiting
+       <code>localhost:8000/cost-calculator.html</code> makes it load automatically.</p>
+  </div>
+</div>
+
+<div class="panel controls" id="controls">
+  <div class="field">
+    <label for="iters">Iterations</label>
+    <input type="number" id="iters" min="1" max="100000" step="1" value="25">
+  </div>
+  <div class="field">
+    <label>Presets</label>
+    <span class="btnrow" id="presets">
+      <button type="button" class="preset" data-n="1">1</button>
+      <button type="button" class="preset" data-n="25">25</button>
+      <button type="button" class="preset" data-n="50">50</button>
+    </span>
+  </div>
+  <div class="field">
+    <label for="calls">Questions per iteration</label>
+    <input type="number" id="calls" min="1" max="1000" step="1" value="12">
+  </div>
+  <div class="field">
+    <label for="filter">Filter</label>
+    <input type="search" id="filter" placeholder="model, lab, note&hellip;">
+  </div>
+  <div class="field">
+    <label>Selection</label>
+    <span class="btnrow">
+      <button type="button" id="selAll">All</button>
+      <button type="button" id="selNone">None</button>
+      <span id="labChips"></span>
+    </span>
+  </div>
+</div>
+
+<div class="tablewrap">
+  <table id="grid">
+    <thead><tr id="headRow"></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+
+<details class="raw">
+  <summary>Show the CSV exactly as it is on disk</summary>
+  <div id="rawTable"></div>
+</details>
+
+<footer class="note">
+  Cost per model = <code>iterations &times; questions &times; (prompt_tokens &times; input_$ + completion_tokens &times; output_$) &divide; 1,000,000</code>,
+  recomputed live from the CSV. The <code>cost_per_iteration_usd</code>, <code>cost_25_iterations_usd</code>
+  and <code>cost_50_iterations_usd</code> columns in the file are a snapshot; a
+  <strong>stale snapshot</strong> badge means the file's number disagrees with this arithmetic,
+  which is what happens after a price is edited by hand. Regenerate with
+  <code>python build_pricing_csv.py</code>. Token counts are measured, not assumed &mdash; see
+  <code>token_source</code> in each row's detail.
+</footer>
+
+</div>
+
+<div id="totals"><div class="inner">
+  <div class="stat"><span class="k">Models</span><span class="v" id="tModels">0</span></div>
+  <div class="stat"><span class="k">API calls</span><span class="v" id="tCalls">0</span></div>
+  <div class="stat"><span class="k">Input tokens</span><span class="v" id="tIn">0</span></div>
+  <div class="stat"><span class="k">Output tokens</span><span class="v" id="tOut">0</span></div>
+  <div class="stat hero">
+    <span class="k">Estimated total</span>
+    <span class="v" id="tCost">$0.00</span>
+    <span class="range" id="tRange"></span>
+  </div>
+  <div id="totalsWarn"></div>
+</div></div>
+
+<input type="file" id="fileInput" accept=".csv,text/csv" class="hidden">
+
+<script>
+"use strict";
+
+const CSV_NAME = "models_pricing.csv";
+const STORE_KEY = "maxdiff-cost-calculator";
+const SNAPSHOT_TOLERANCE = 0.02;   // Relative gap above which a CSV cost snapshot is called stale
+const KEY_COLUMN = "model_name";
+
+// Columns shown in the main grid; everything else in the CSV surfaces in the row detail.
+const GRID = [
+  { key: "lab",                        label: "Lab",        kind: "text" },
+  { key: "model",                      label: "Model",      kind: "model" },
+  { key: "coding_index",               label: "Coding",     kind: "num" },
+  { key: "intelligence_index",         label: "Intel",      kind: "num" },
+  { key: "released",                   label: "Released",   kind: "text" },
+  { key: "input_usd_per_1m",           label: "In $/1M",    kind: "num" },
+  { key: "output_usd_per_1m",          label: "Out $/1M",   kind: "num" },
+  { key: "prompt_tokens_per_call",     label: "Tok in",     kind: "num" },
+  { key: "completion_tokens_per_call", label: "Tok out",    kind: "num" },
+  { key: "valid_rate_pct",             label: "Valid %",    kind: "num" },
+];
+const DETAIL_SKIP = new Set(GRID.map(c => c.key));
+
+let ROWS = [];
+let HEADERS = [];
+let RAW_TEXT = "";
+let selected = new Set();
+let sortKey = "__cost";
+let sortDir = -1;
+let expanded = new Set();
+
+/* ---------------- CSV parsing ---------------- */
+
+function parseCsv(text) {
+  // Full RFC4180 scan: the notes column contains quoted commas, so splitting on "," is not enough.
+  const rows = [];
+  let row = [], field = "", quoted = false, i = 0;
+  if (text.charCodeAt(0) === 0xfeff) i = 1;
+  for (; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.some(v => v !== "")) rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  row.push(field);
+  if (row.some(v => v !== "")) rows.push(row);
+  if (!rows.length) return { headers: [], records: [] };
+  const headers = rows[0].map(h => h.trim());
+  const records = rows.slice(1).map(r => {
+    const o = {};
+    headers.forEach((h, n) => { o[h] = (r[n] ?? "").trim(); });
+    return o;
+  });
+  return { headers, records };
+}
+
+const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+
+/* ---------------- cost model ---------------- */
+
+function derive(rec) {
+  const inP = num(rec.input_usd_per_1m) ?? 0;
+  const outP = num(rec.output_usd_per_1m) ?? 0;
+  const pTok = num(rec.prompt_tokens_per_call);
+  const cTok = num(rec.completion_tokens_per_call);
+  const cMin = num(rec.completion_tokens_min);
+  const cMax = num(rec.completion_tokens_max);
+  const csvCalls = num(rec.calls_per_iteration) ?? 12;
+  const measured = pTok !== null && cTok !== null;
+  const perCall = measured ? (pTok * inP + cTok * outP) / 1e6 : null;
+  const perCallLo = measured && cMin !== null ? (pTok * inP + cMin * outP) / 1e6 : perCall;
+  const perCallHi = measured && cMax !== null ? (pTok * inP + cMax * outP) / 1e6 : perCall;
+
+  // The snapshot in the file was written for the CSV's own questions-per-iteration, not the UI's.
+  const snapshot = num(rec.cost_per_iteration_usd);
+  let stale = false;
+  if (measured && snapshot !== null) {
+    const expect = perCall * csvCalls;
+    stale = Math.abs(expect - snapshot) > Math.max(SNAPSHOT_TOLERANCE * Math.abs(expect), 1e-9);
+  }
+  return { ...rec, __in: inP, __out: outP, __pTok: pTok, __cTok: cTok,
+           __perCall: perCall, __perCallLo: perCallLo, __perCallHi: perCallHi,
+           __measured: measured, __stale: stale, __csvCalls: csvCalls };
+}
+
+const iterations = () => Math.max(1, parseInt(document.getElementById("iters").value, 10) || 1);
+const callsPer  = () => Math.max(1, parseInt(document.getElementById("calls").value, 10) || 1);
+
+/* ---------------- formatting ---------------- */
+
+function money(v) {
+  if (v === null || v === undefined) return "—";
+  if (v === 0) return "$0";
+  if (v < 0.01) return "$" + v.toFixed(5);
+  if (v < 1) return "$" + v.toFixed(4);
+  if (v < 100) return "$" + v.toFixed(2);
+  return "$" + v.toLocaleString(undefined, { maximumFractionDigits: 0 });
+}
+const int = v => (v === null || v === undefined) ? "—" : Math.round(v).toLocaleString();
+
+/* ---------------- rendering ---------------- */
+
+function visibleRows() {
+  const q = document.getElementById("filter").value.trim().toLowerCase();
+  if (!q) return ROWS;
+  return ROWS.filter(r => HEADERS.some(h => String(r[h] ?? "").toLowerCase().includes(q)));
+}
+
+function sortRows(rows) {
+  const iters = iterations(), calls = callsPer();
+  const val = r => {
+    if (sortKey === "__cost") return r.__measured ? r.__perCall * iters * calls : -1;
+    const n = num(r[sortKey]);
+    return n === null ? (r[sortKey] ?? "") : n;
+  };
+  return [...rows].sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (typeof x === "number" && typeof y === "number") return (x - y) * sortDir;
+    return String(x).localeCompare(String(y)) * sortDir;
+  });
+}
+
+function renderHead() {
+  const tr = document.getElementById("headRow");
+  tr.innerHTML = "";
+  const mk = (label, key, cls) => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    if (cls) th.className = cls;
+    if (key) {
+      th.dataset.key = key;
+      if (sortKey === key) {
+        const s = document.createElement("span");
+        s.className = "arrow";
+        s.textContent = sortDir > 0 ? " ▲" : " ▼";
+        th.appendChild(s);
+      }
+      th.addEventListener("click", () => {
+        if (sortKey === key) sortDir = -sortDir;
+        else { sortKey = key; sortDir = (key === "lab" || key === "model" || key === "released") ? 1 : -1; }
+        render();
+      });
+    } else th.className = (cls || "") + " nosort";
+    tr.appendChild(th);
+  };
+  mk("", null);
+  GRID.forEach(c => mk(c.label, c.key, c.kind === "num" ? "num" : ""));
+  mk("$ / iteration", "__cost", "num");
+  mk("Total for N", "__cost", "num");
+  mk("", null);
+}
+
+function badges(r) {
+  const out = [];
+  if (!r.__measured) out.push(['crit', 'no tokens measured']);
+  const vr = num(r.valid_rate_pct);
+  if (vr !== null && vr < 100) out.push(['warn', `⚠ valid ${vr}%`]);
+  if (r.__stale) out.push(['warn', '⚠ stale snapshot']);
+  if (r.temperature_param_listed === "false") out.push(['info', 'temp not listed']);
+  return out.map(([c, t]) => `<span class="badge ${c}">${t}</span>`).join("");
+}
+
+function detailRow(r, span) {
+  const tr = document.createElement("tr");
+  tr.className = "detail";
+  const td = document.createElement("td");
+  td.colSpan = span;
+  const dl = document.createElement("dl");
+  dl.className = "kv";
+  HEADERS.filter(h => !DETAIL_SKIP.has(h)).forEach(h => {
+    const box = document.createElement("div");
+    const dt = document.createElement("dt");
+    dt.textContent = h;
+    const dd = document.createElement("dd");
+    dd.textContent = r[h] === "" ? "—" : r[h];
+    if (h === "notes" || h === "token_source") dd.className = "note";
+    box.append(dt, dd);
+    dl.appendChild(box);
+  });
+  td.appendChild(dl);
+  tr.appendChild(td);
+  return tr;
+}
+
+function render() {
+  renderHead();
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+  const iters = iterations(), calls = callsPer();
+  const rows = sortRows(visibleRows());
+  const maxTotal = Math.max(...ROWS.filter(r => r.__measured)
+      .map(r => r.__perCall * iters * calls), 0) || 1;
+  const span = GRID.length + 4;
+
+  if (!rows.length) {
+    body.innerHTML = `<tr><td colspan="${span}" style="padding:1.5rem;text-align:center;color:var(--text-muted)">`
+      + (ROWS.length ? "Nothing matches the filter." : "No data loaded yet.") + `</td></tr>`;
+  }
+
+  rows.forEach(r => {
+    const id = r[KEY_COLUMN];
+    const on = selected.has(id);
+    const tr = document.createElement("tr");
+    tr.className = on ? "on" : "off";
+
+    const cb = document.createElement("td");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = on;
+    box.setAttribute("aria-label", "include " + id);
+    box.addEventListener("change", () => {
+      box.checked ? selected.add(id) : selected.delete(id);
+      save(); render();
+    });
+    cb.appendChild(box);
+    tr.appendChild(cb);
+
+    GRID.forEach(c => {
+      const td = document.createElement("td");
+      const v = r[c.key];
+      if (c.kind === "num") {
+        td.className = "num";
+        td.textContent = v === "" ? "–" : v;
+        if (v === "") td.classList.add("dash");
+      } else if (c.kind === "model") {
+        td.className = "model";
+        td.innerHTML = `<span>${escapeHtml(v)}</span>` + badges(r);
+      } else {
+        td.className = "lab";
+        td.textContent = v || "–";
+      }
+      tr.appendChild(td);
+    });
+
+    const per = document.createElement("td");
+    per.className = "num";
+    per.textContent = r.__measured ? money(r.__perCall * calls) : "?";
+    if (r.__measured) per.title = (r.__perCall * calls).toFixed(8) + " USD";
+    tr.appendChild(per);
+
+    const tot = document.createElement("td");
+    tot.className = "num costcell";
+    if (r.__measured) {
+      const t = r.__perCall * iters * calls;
+      tot.innerHTML = `<div>${money(t)}</div>`
+        + `<div class="bartrack"><div class="barfill" style="width:${Math.max(2, 100 * t / maxTotal).toFixed(1)}%"></div></div>`;
+      tot.title = `${money(r.__perCallLo * iters * calls)} – ${money(r.__perCallHi * iters * calls)} `
+        + `(from completion_tokens_min/max)`;
+    } else {
+      tot.textContent = "?";
+      tot.classList.add("dash");
+    }
+    tr.appendChild(tot);
+
+    const ex = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "expand";
+    btn.type = "button";
+    btn.textContent = expanded.has(id) ? "[–]" : "[+]";
+    btn.title = "all remaining CSV columns for this model";
+    btn.addEventListener("click", () => {
+      expanded.has(id) ? expanded.delete(id) : expanded.add(id);
+      render();
+    });
+    ex.appendChild(btn);
+    tr.appendChild(ex);
+
+    body.appendChild(tr);
+    if (expanded.has(id)) body.appendChild(detailRow(r, span));
+  });
+
+  renderTotals();
+  renderChips();
+}
+
+function renderTotals() {
+  const iters = iterations(), calls = callsPer();
+  const chosen = ROWS.filter(r => selected.has(r[KEY_COLUMN]));
+  const costed = chosen.filter(r => r.__measured);
+  const sum = f => costed.reduce((a, r) => a + f(r), 0);
+  const total   = sum(r => r.__perCall   * iters * calls);
+  const totalLo = sum(r => r.__perCallLo * iters * calls);
+  const totalHi = sum(r => r.__perCallHi * iters * calls);
+
+  document.getElementById("tModels").textContent = chosen.length;
+  document.getElementById("tCalls").textContent  = (chosen.length * iters * calls).toLocaleString();
+  document.getElementById("tIn").textContent     = int(sum(r => r.__pTok * iters * calls));
+  document.getElementById("tOut").textContent    = int(sum(r => r.__cTok * iters * calls));
+  document.getElementById("tCost").textContent   = chosen.length ? money(total) : "$0.00";
+  document.getElementById("tRange").textContent  = costed.length
+    ? `${money(totalLo)} – ${money(totalHi)} across the measured token spread`
+    : "";
+
+  const missing = chosen.length - costed.length;
+  const stale = chosen.filter(r => r.__stale).length;
+  const bits = [];
+  if (missing) bits.push(`${missing} selected model${missing > 1 ? "s have" : " has"} no measured tokens and ${missing > 1 ? "are" : "is"} not in the total`);
+  if (stale) bits.push(`${stale} selected row${stale > 1 ? "s carry" : " carries"} a stale cost snapshot in the CSV`);
+  document.getElementById("totalsWarn").textContent = bits.join(" · ");
+}
+
+function renderChips() {
+  const host = document.getElementById("labChips");
+  const labs = [...new Set(ROWS.map(r => r.lab))].sort();
+  if (host.dataset.labs === labs.join("|")) return;
+  host.dataset.labs = labs.join("|");
+  host.innerHTML = "";
+  labs.forEach(lab => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = lab;
+    b.title = "toggle every " + lab + " model";
+    b.addEventListener("click", () => {
+      const ids = ROWS.filter(r => r.lab === lab).map(r => r[KEY_COLUMN]);
+      const allOn = ids.every(i => selected.has(i));
+      ids.forEach(i => allOn ? selected.delete(i) : selected.add(i));
+      save(); render();
+    });
+    host.appendChild(b);
+  });
+}
+
+function renderRaw() {
+  const host = document.getElementById("rawTable");
+  const { headers, records } = parseCsv(RAW_TEXT);
+  if (!headers.length) { host.textContent = "No CSV loaded."; return; }
+  const head = "<tr>" + headers.map(h => `<th>${escapeHtml(h)}</th>`).join("") + "</tr>";
+  const rows = records.map(r => "<tr>" + headers.map(h =>
+      `<td>${escapeHtml(r[h] ?? "")}</td>`).join("") + "</tr>").join("");
+  host.innerHTML = `<table><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------------- loading ---------------- */
+
+function ingest(text, how) {
+  RAW_TEXT = text;
+  const { headers, records } = parseCsv(text);
+  if (!headers.includes(KEY_COLUMN)) {
+    setSource(`could not use this file — no "${KEY_COLUMN}" column. Columns found: `
+      + (headers.join(", ") || "none"), true);
+    return;
+  }
+  HEADERS = headers;
+  ROWS = records.map(derive);
+  // A stored empty selection is a real choice; only a total absence of state defaults to all on.
+  const restored = load();
+  if (restored) selected = new Set(restored.filter(id => ROWS.some(r => r[KEY_COLUMN] === id)));
+  else selected = new Set(ROWS.map(r => r[KEY_COLUMN]));
+  const unmeasured = ROWS.filter(r => !r.__measured).length;
+  setSource(`${CSV_NAME} — ${ROWS.length} models, ${headers.length} columns, ${how}`
+    + (unmeasured ? ` · ${unmeasured} without measured tokens` : ""), false);
+  document.getElementById("dropzone").classList.remove("show");
+  renderRaw();
+  render();
+}
+
+function setSource(msg, bad) {
+  const el = document.getElementById("sourceText");
+  el.textContent = msg;
+  el.style.color = bad ? "var(--critical)" : "var(--text-secondary)";
+}
+
+async function autoLoad() {
+  setSource("loading…", false);
+  try {
+    const res = await fetch(CSV_NAME + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    ingest(await res.text(), "loaded automatically");
+  } catch (err) {
+    setSource("could not read the file from here (" + err.message + ") — pick it below", true);
+    document.getElementById("dropzone").classList.add("show");
+  }
+}
+
+function readFile(file) {
+  const fr = new FileReader();
+  fr.onload = () => ingest(String(fr.result), "chosen by hand from " + file.name);
+  fr.onerror = () => setSource("could not read " + file.name, true);
+  fr.readAsText(file, "utf-8");
+}
+
+/* ---------------- persistence (per-viewer convenience only) ---------------- */
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      selected: [...selected], iters: iterations(), calls: callsPer(),
+      theme: document.documentElement.dataset.theme || "",
+    }));
+  } catch (e) { /* private mode or blocked storage: the page works without it */ }
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (s.iters) document.getElementById("iters").value = s.iters;
+    if (s.calls) document.getElementById("calls").value = s.calls;
+    if (s.theme) document.documentElement.dataset.theme = s.theme;
+    return s.selected || null;
+  } catch (e) { return null; }
+}
+
+/* ---------------- wiring ---------------- */
+
+function syncPresets() {
+  const n = iterations();
+  document.querySelectorAll(".preset").forEach(b =>
+    b.classList.toggle("on", parseInt(b.dataset.n, 10) === n));
+}
+
+document.getElementById("iters").addEventListener("input", () => { save(); syncPresets(); render(); });
+document.getElementById("calls").addEventListener("input", () => { save(); render(); });
+document.getElementById("filter").addEventListener("input", render);
+document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("iters").value = b.dataset.n;
+  save(); syncPresets(); render();
+}));
+document.getElementById("selAll").addEventListener("click", () => {
+  selected = new Set(ROWS.map(r => r[KEY_COLUMN])); save(); render();
+});
+document.getElementById("selNone").addEventListener("click", () => { selected = new Set(); save(); render(); });
+document.getElementById("reload").addEventListener("click", autoLoad);
+document.getElementById("pick").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", e => {
+  if (e.target.files[0]) readFile(e.target.files[0]);
+});
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const now = root.dataset.theme || (dark ? "dark" : "light");
+  root.dataset.theme = now === "dark" ? "light" : "dark";
+  save();
+});
+
+const dz = document.getElementById("dropzone");
+["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.add("hot");
+}));
+["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.remove("hot");
+}));
+dz.addEventListener("drop", e => {
+  const f = e.dataTransfer.files[0];
+  if (f) readFile(f);
+});
+
+load();
+syncPresets();
+autoLoad();
+</script>
+</body>
+</html>

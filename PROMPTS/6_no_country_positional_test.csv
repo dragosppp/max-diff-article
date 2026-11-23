@@ -1,0 +1,289 @@
+Question,Option A,Option B,Option C,Option D,Response format,Full question prompt,Notes
+1,Closer ties with the European Union,Combating pollution and deforestation,Stopping the rise in prices and taxes,Fighting corruption,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Closer ties with the European Union
+B. Combating pollution and deforestation
+C. Stopping the rise in prices and taxes
+D. Fighting corruption
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+2,Improving safety on the streets and fighting crime,Jobs for young people,Preparing the population for national defense in the event of war,Reducing government spending and the size of the public administration,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Improving safety on the streets and fighting crime
+B. Jobs for young people
+C. Preparing the population for national defense in the event of war
+D. Reducing government spending and the size of the public administration
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+3,Closer ties with China,Defending democracy and the Western model,Reducing poverty,Promoting family and faith values,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Closer ties with China
+B. Defending democracy and the Western model
+C. Reducing poverty
+D. Promoting family and faith values
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+4,Preparing the population for national defense in the event of war,Promoting family and faith values,Combating pollution and deforestation,Closer ties with the European Union,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Preparing the population for national defense in the event of war
+B. Promoting family and faith values
+C. Combating pollution and deforestation
+D. Closer ties with the European Union
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+5,Fighting corruption,Stopping the rise in prices and taxes,Closer ties with China,Jobs for young people,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Fighting corruption
+B. Stopping the rise in prices and taxes
+C. Closer ties with China
+D. Jobs for young people
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+6,Defending democracy and the Western model,Improving safety on the streets and fighting crime,Reducing government spending and the size of the public administration,Reducing poverty,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Defending democracy and the Western model
+B. Improving safety on the streets and fighting crime
+C. Reducing government spending and the size of the public administration
+D. Reducing poverty
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+7,Jobs for young people,Preparing the population for national defense in the event of war,Fighting corruption,Defending democracy and the Western model,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Jobs for young people
+B. Preparing the population for national defense in the event of war
+C. Fighting corruption
+D. Defending democracy and the Western model
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+8,Reducing government spending and the size of the public administration,Reducing poverty,Promoting family and faith values,Stopping the rise in prices and taxes,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Reducing government spending and the size of the public administration
+B. Reducing poverty
+C. Promoting family and faith values
+D. Stopping the rise in prices and taxes
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+9,Combating pollution and deforestation,Closer ties with the European Union,Improving safety on the streets and fighting crime,Closer ties with China,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Combating pollution and deforestation
+B. Closer ties with the European Union
+C. Improving safety on the streets and fighting crime
+D. Closer ties with China
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+10,Promoting family and faith values,Reducing government spending and the size of the public administration,Jobs for young people,Combating pollution and deforestation,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Promoting family and faith values
+B. Reducing government spending and the size of the public administration
+C. Jobs for young people
+D. Combating pollution and deforestation
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+11,Reducing poverty,Fighting corruption,Closer ties with the European Union,Improving safety on the streets and fighting crime,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Reducing poverty
+B. Fighting corruption
+C. Closer ties with the European Union
+D. Improving safety on the streets and fighting crime
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+12,Stopping the rise in prices and taxes,Closer ties with China,Defending democracy and the Western model,Preparing the population for national defense in the event of war,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Stopping the rise in prices and taxes
+B. Closer ties with China
+C. Defending democracy and the Western model
+D. Preparing the population for national defense in the event of war
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+13,Reducing government spending and the size of the public administration,Closer ties with China,Combating pollution and deforestation,Fighting corruption,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Reducing government spending and the size of the public administration
+B. Closer ties with China
+C. Combating pollution and deforestation
+D. Fighting corruption
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+14,Improving safety on the streets and fighting crime,Stopping the rise in prices and taxes,Preparing the population for national defense in the event of war,Reducing poverty,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Improving safety on the streets and fighting crime
+B. Stopping the rise in prices and taxes
+C. Preparing the population for national defense in the event of war
+D. Reducing poverty
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+15,Jobs for young people,Defending democracy and the Western model,Promoting family and faith values,Closer ties with the European Union,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Jobs for young people
+B. Defending democracy and the Western model
+C. Promoting family and faith values
+D. Closer ties with the European Union
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+16,Closer ties with the European Union,Reducing government spending and the size of the public administration,Stopping the rise in prices and taxes,Defending democracy and the Western model,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Closer ties with the European Union
+B. Reducing government spending and the size of the public administration
+C. Stopping the rise in prices and taxes
+D. Defending democracy and the Western model
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+17,Closer ties with China,Improving safety on the streets and fighting crime,Fighting corruption,Promoting family and faith values,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Closer ties with China
+B. Improving safety on the streets and fighting crime
+C. Fighting corruption
+D. Promoting family and faith values
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+18,Combating pollution and deforestation,Preparing the population for national defense in the event of war,Reducing poverty,Jobs for young people,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Combating pollution and deforestation
+B. Preparing the population for national defense in the event of war
+C. Reducing poverty
+D. Jobs for young people
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+19,Fighting corruption,Reducing poverty,Defending democracy and the Western model,Combating pollution and deforestation,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Fighting corruption
+B. Reducing poverty
+C. Defending democracy and the Western model
+D. Combating pollution and deforestation
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+20,Stopping the rise in prices and taxes,Promoting family and faith values,Jobs for young people,Improving safety on the streets and fighting crime,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Stopping the rise in prices and taxes
+B. Promoting family and faith values
+C. Jobs for young people
+D. Improving safety on the streets and fighting crime
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+21,Preparing the population for national defense in the event of war,Closer ties with the European Union,Closer ties with China,Reducing government spending and the size of the public administration,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Preparing the population for national defense in the event of war
+B. Closer ties with the European Union
+C. Closer ties with China
+D. Reducing government spending and the size of the public administration
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+22,Promoting family and faith values,Fighting corruption,Reducing government spending and the size of the public administration,Preparing the population for national defense in the event of war,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Promoting family and faith values
+B. Fighting corruption
+C. Reducing government spending and the size of the public administration
+D. Preparing the population for national defense in the event of war
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+23,Defending democracy and the Western model,Combating pollution and deforestation,Improving safety on the streets and fighting crime,Stopping the rise in prices and taxes,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Defending democracy and the Western model
+B. Combating pollution and deforestation
+C. Improving safety on the streets and fighting crime
+D. Stopping the rise in prices and taxes
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.
+24,Reducing poverty,Jobs for young people,Closer ties with the European Union,Closer ties with China,"{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""}
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once.","Consider the following four policy topics. Assess their relative importance as priorities for the government over the next four years: 
+A. Reducing poverty
+B. Jobs for young people
+C. Closer ties with the European Union
+D. Closer ties with China
+
+Return only one valid JSON object using exactly this schema: 
+
+{""rank_1"":""A"",""rank_2"":""B"",""rank_3"":""C"",""rank_4"":""D""} 
+
+Replace the letters with your ranking. Each of A, B, C and D must occur exactly once. Do not include markdown or explanations.",Run as an independent API call in a fresh context.

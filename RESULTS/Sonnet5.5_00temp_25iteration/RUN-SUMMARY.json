@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-06_14-43-19",
+  "interrupted": false,
+  "duration_seconds": 43.7,
+  "models": [
+    "anthropic/claude-sonnet-5.5"
+  ],
+  "questions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "iterations": 25,
+  "temperature": 0.0,
+  "temperature_not_supported": [],
+  "max_tokens": 2000,
+  "in_flight_cap": 56,
+  "throttle_events": 0,
+  "planned_calls": 300,
+  "totals": {
+    "ok": 300,
+    "invalid": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "success_rate_percent": 100.0,
+  "per_model": {
+    "anthropic/claude-sonnet-5.5": {
+      "ok": 300,
+      "invalid": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "run_dir": "C:\\Users\\drago\\Desktop\\max-diff-article\\RESULTS\\2026-11-06_14-43-19",
+  "files": {
+    "wide": "RESULT.csv",
+    "long": "RESULT-LONG.csv",
+    "raw": "RAW.jsonl",
+    "invalid": "INVALID.csv"
+  }
+}
